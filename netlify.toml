@@ -1,0 +1,17 @@
+# netlify.toml — configuração de build e rotas da HOMETML
+
+[build]
+  publish = "public"                 # site estático (frontend)
+  functions = "netlify/functions"    # a API roda aqui
+
+# Toda chamada /api/* vai para a função Express
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# Single Page App: qualquer outra rota cai no index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
